@@ -26,12 +26,15 @@ load_dotenv()
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# Yarın yayınlayınca Streamlit Cloud adresini buraya yaz (örn: "https://multipleai.streamlit.app")
-APP_URL = ""
+# Canlı uygulama adresi (paylaşım kartı / challenge linklerinde kullanılır)
+APP_URL = "https://multipleai.streamlit.app"
+
+_LOGO_YOL = os.path.join(BASE_DIR, "logo.png")
+_SAYFA_IKON = _LOGO_YOL if os.path.exists(_LOGO_YOL) else "🤖"
 
 st.set_page_config(
     page_title="MultipleAi",
-    page_icon="🤖",
+    page_icon=_SAYFA_IKON,
     layout="wide",
     initial_sidebar_state="auto",
 )
